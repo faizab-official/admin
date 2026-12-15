@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaiZab Admin</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/pictures/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand">FaiZab <span>Admin</span></div>
+  <div class="right"><a href="/">← Back to site</a><span id="who"></span><button class="btn alt" id="out" hidden>Log out</button></div>
+</div></header>
+
+<main class="wrap">
+  <section id="gate" class="box center"><h2>Admin login</h2><p>Log in with an approved Google account.</p><button class="btn" id="in">Log in with Google</button></section>
+
+  <section id="deny" class="box center" hidden><h2>Sorry</h2><p><b id="dm"></b> is not an admin of this page.</p><p>Please log out and sign in with an admin Gmail.</p></section>
+<div id="panel" hidden>
+    <form class="box" id="f">
+      <h2 id="ft">Add new product</h2>
+      <label>Product name *</label><input id="name" required placeholder="e.g. Oversized Black Tee">
+      <div class="two"><div><label>Price (৳) *</label><input id="price" type="number" min="0" required></div>
+      <div><label>Old price (optional)</label><input id="old" type="number" min="0"><small>If entered, the discount % shows and the product joins Hot Deal.</small></div></div>
+      <label class="chk"><input type="checkbox" id="hot"> Keep in Hot Deal</label>
+      <label>Images * (select several, the first is the main image)</label><input id="imgs" type="file" accept="image/*" multiple>
+      <small id="imgnote"></small>
+      <label>Colors (one per cell, leave extra cells empty)</label><div class="grid4" id="cols"></div>
+      <label>Sizes and pieces in stock</label><div class="grid6" id="szs"></div>
+      <label>Description</label><textarea id="desc" rows="3" placeholder="A few lines about the product"></textarea>
+      <div class="acts"><button class="btn" id="save">Save</button><button type="button" class="btn alt" id="cancel" hidden>Cancel edit</button></div>
+      <p id="msg" role="status"></p>
+    </form>
+
+    <section class="box"><h2>All products <small id="cnt"></small></h2>
+      <div class="tw"><table><thead><tr><th></th><th>Name</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
